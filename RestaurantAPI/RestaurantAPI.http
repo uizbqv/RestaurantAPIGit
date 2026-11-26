@@ -1,10 +1,9 @@
-@RestaurantAPI_HostAddress = http://localhost:5233
+@RestaurantAPI_HostAddress = https://localhost:7129
 
 GET {{RestaurantAPI_HostAddress}}/api/orders
 
 ###
-@id = 2
+@id=1
 GET {{RestaurantAPI_HostAddress}}/api/orders/{{id}}
-###
-@id=5
-GET {{RestaurantAPI_HostAddress}}/api/orders/{{id}}
+
+

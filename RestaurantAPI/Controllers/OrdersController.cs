@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RestaurantAPI.Entities;
+using RestaurantAPI.Services;
 
 namespace RestaurantAPI.Controllers
 {
@@ -7,27 +8,29 @@ namespace RestaurantAPI.Controllers
     [Route("api/orders")]
     public class OrdersController : ControllerBase
     {
-        private static readonly List<Order> _orders = new List<Order>
+
+        private readonly OrderService _service;
+        public OrdersController(OrderService service)
         {
-            new Order{Id = 1, TableId = 2, CreatedAt = new DateTime(2026, 11, 19, 12, 42, 0), GuestCount = 2, Status = "open", PaidAt = null, TotalPrice = 2.54 },
-            new Order{Id = 2, TableId = 5, CreatedAt = new DateTime(2026, 11, 19, 13, 2, 0), GuestCount = 6, Status = "open", PaidAt = null, TotalPrice = 2.54 }
-        };
+            _service = service;
+        }
         [HttpGet]
-        public ActionResult<List<Order>> GetAll()
+        public async Task<ActionResult<List<Order>>> GetAll()
         {
-            return Ok(_orders);
+            List<Order> orders = await _service.GetAllAsync();
+
+            return Ok(orders);
         }
         [HttpGet("{id}")]
-        public ActionResult<Order> GetById(int id)
+        public async Task<ActionResult<Order>> GetById(int id)
         {
-            foreach (var a in _orders)
+            Order? orders = await _service.GetByID(id);
+            if (orders is null)
             {
-                if (a.Id == id)
-                {
-                    return Ok(a);
-                }
+                return NotFound();
             }
-            return NotFound();
+            return Ok(orders);
+
         }
 
     }

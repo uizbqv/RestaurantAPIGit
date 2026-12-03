@@ -11,3 +11,7 @@ Content-Type:application/json
 POST {{RestaurantAPI_HostAddress}}/api/orders
 Content-Type:application/json
 {"TableId": 1, "GuestCount": 3, "TotalPrice": -3.2}
+###
+PUT {{RestaurantAPI_HostAddress}}/api/orders/3
+Content-Type: application/json
+{"TableId": 5, "GuestCount": 2}

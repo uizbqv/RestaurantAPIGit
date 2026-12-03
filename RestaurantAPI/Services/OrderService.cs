@@ -1,4 +1,5 @@
-﻿using RestaurantAPI.Entities;
+﻿using RestaurantAPI.Dtos;
+using RestaurantAPI.Entities;
 using RestaurantAPI.Repositories;
 
 namespace RestaurantAPI.Services
@@ -32,9 +33,19 @@ namespace RestaurantAPI.Services
             }
             return await _repository.DeleteAsync(id);
         }
-        public async Task<Order> CreateAsync(Order order) 
+        public async Task<Order> CreateAsync(CreateOrderDto dto) 
         {
+            Order order = new Order
+            {
+                TableId = dto.TableId,
+                CreatedAt = dto.CreatedAt,
+                GuestCount = dto.GuestCount,
+                Status = dto.Status,
+                PaidAt = dto.PaidAt,
+                TotalPrice = dto.TotalPrice
+            };
             return await _repository.AddAsync(order);
         }
+        
     }
 }

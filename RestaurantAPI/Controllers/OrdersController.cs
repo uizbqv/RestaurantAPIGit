@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RestaurantAPI.Dtos;
 using RestaurantAPI.Entities;
 using RestaurantAPI.Services;
 
@@ -43,9 +44,9 @@ namespace RestaurantAPI.Controllers
             return NoContent();
         }
         [HttpPost]
-        public async Task<ActionResult<Order>> Create(Order order) 
+        public async Task<ActionResult<Order>> Create(CreateOrderDto dto) 
         {
-            Order created = await _service.CreateAsync(order);
+            Order created = await _service.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
     }

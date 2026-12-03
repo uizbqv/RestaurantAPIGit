@@ -42,6 +42,11 @@ namespace RestaurantAPI.Controllers
             }
             return NoContent();
         }
-
+        [HttpPost]
+        public async Task<ActionResult<Order>> Create(Order order) 
+        {
+            Order created = await _service.CreateAsync(order);
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        }
     }
 }

@@ -32,5 +32,9 @@ namespace RestaurantAPI.Services
             }
             return await _repository.DeleteAsync(id);
         }
+        public async Task<Order> CreateAsync(Order order) 
+        {
+            return await _repository.AddAsync(order);
+        }
     }
 }

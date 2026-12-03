@@ -8,4 +8,5 @@ GET {{RestaurantAPI_HostAddress}}/api/orders/{{id}}
 ###
 @id=1
 DELETE{{RestaurantAPI_HostAddress}}/api/orders/{{id}}
-
+###
+POST{{RestaurantAPI_HostAddress}}/api/orders/

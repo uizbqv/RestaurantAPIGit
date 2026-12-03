@@ -46,5 +46,19 @@ namespace RestaurantAPI.Repositories
             _orders.Remove(found);
             return Task.FromResult(true);
         }
+        public Task<Order> AddAsync(Order order) 
+        {
+            int maxId = 0;
+            foreach (Order o in _orders)
+            {
+                if (o.Id > maxId)
+                {
+                    maxId = o.Id;
+                }
+            }
+            order.Id = maxId + 1;
+            _orders.Add(order);
+            return Task.FromResult(order);
+        }
     }
 }

@@ -8,5 +8,6 @@ namespace RestaurantAPI.Repositories
         Task<Order?> GetByIDAsync(int id);
         Task<bool> DeleteAsync(int id);
         Task<Order> AddAsync(Order order);
+        Task<Order> UpdateAsync(int id, Order order);
     }
 }

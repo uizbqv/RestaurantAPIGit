@@ -1,12 +1,13 @@
 @RestaurantAPI_HostAddress = https://localhost:7129
 
-GET {{RestaurantAPI_HostAddress}}/api/orders
-
+DELETE {{RestaurantAPI_HostAddress}}/api/orders/1
 ###
-@id=1
-GET {{RestaurantAPI_HostAddress}}/api/orders/{{id}}
+DELETE {{RestaurantAPI_HostAddress}}/api/orders/99
 ###
-@id=1
-DELETE{{RestaurantAPI_HostAddress}}/api/orders/{{id}}
+POST {{RestaurantAPI_HostAddress}}/api/orders
+Content-Type:application/json
+{"TableId": 1, "GuestCount": 3, "TotalPrice": 3.2}
 ###
-POST{{RestaurantAPI_HostAddress}}/api/orders/
+POST {{RestaurantAPI_HostAddress}}/api/orders
+Content-Type:application/json
+{"TableId": 1, "GuestCount": 3, "TotalPrice": -3.2}

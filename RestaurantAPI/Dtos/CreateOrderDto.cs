@@ -3,7 +3,6 @@ namespace RestaurantAPI.Dtos
 {
     public class CreateOrderDto
     {
-        public int Id { get; set; }
         [Required, Range(1, 14)] //Restaurace má 14 stolů, každý má 4 místa - důležitý
         public int TableId { get; set; }
         public DateTime CreatedAt { get; set; } //nastavuje program

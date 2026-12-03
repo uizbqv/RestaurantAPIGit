@@ -58,5 +58,23 @@ namespace RestaurantAPI.Controllers
             }
             
         }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Order>> Update(int id, UpdateOrderDto dto) 
+        {
+            try
+            {
+                Order? updated = await _service.UpdateAsync(id, dto);
+                if (updated is null)
+                {
+                    return NotFound();
+                }
+                return Ok(updated);
+            }
+            catch (ArgumentException ex)
+            {
+
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

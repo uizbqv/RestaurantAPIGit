@@ -60,5 +60,26 @@ namespace RestaurantAPI.Repositories
             _orders.Add(order);
             return Task.FromResult(order);
         }
+        public Task<Order>? UpdateAsync(int id, Order order) 
+        {
+            Order? existing = null;
+            foreach (Order o in _orders)
+            {
+                existing = o;
+                break;
+            }
+            if (existing is null)
+            {
+                return Task.FromResult<Order?>(null);
+            }
+            existing.TableId = order.TableId;
+            existing.CreatedAt = order.CreatedAt;
+            existing.GuestCount = order.GuestCount;
+            existing.Status = order.Status;
+            existing.PaidAt = order.PaidAt;
+            existing.TotalPrice = order.TotalPrice;
+            return Task.FromResult<Order?>(existing);
+        }
+            
     }
 }

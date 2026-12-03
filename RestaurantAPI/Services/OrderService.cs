@@ -24,5 +24,13 @@ namespace RestaurantAPI.Services
             }
             return await _repository.GetByIDAsync(id);
         }
+        public async Task<bool> DeleteAsync(int id) 
+        {
+            if (id <= 0)
+            {
+                return false;
+            }
+            return await _repository.DeleteAsync(id);
+        }
     }
 }

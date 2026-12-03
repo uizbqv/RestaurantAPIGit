@@ -28,5 +28,23 @@ namespace RestaurantAPI.Repositories
             }
             return Task.FromResult(order);
         }
+        public Task<bool> DeleteAsync(int id) 
+        {
+            Order? found = null;
+            foreach (Order o  in _orders)
+            {
+                if (o.Id == id)
+                {
+                    found = o;
+                    break;
+                }
+            }
+            if (found is null)
+            {
+                return Task.FromResult(false);
+            }
+            _orders.Remove(found);
+            return Task.FromResult(true);
+        }
     }
 }

@@ -5,5 +5,7 @@ GET {{RestaurantAPI_HostAddress}}/api/orders
 ###
 @id=1
 GET {{RestaurantAPI_HostAddress}}/api/orders/{{id}}
-
+###
+@id=1
+DELETE{{RestaurantAPI_HostAddress}}/api/orders/{{id}}
 

@@ -32,6 +32,16 @@ namespace RestaurantAPI.Controllers
             return Ok(orders);
 
         }
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id) 
+        {
+            bool deleted = await _service.DeleteAsync(id);
+            if (!deleted)
+            {
+                return NotFound();
+            }
+            return NoContent();
+        }
 
     }
 }

@@ -35,6 +35,10 @@ namespace RestaurantAPI.Services
         }
         public async Task<Order> CreateAsync(CreateOrderDto dto) 
         {
+            if (dto.TotalPrice < 0)
+            {
+                throw new ArgumentException("Cena je menší než 0, musel bys zaplatit zákazníkovi a to nechceš.");
+            }
             Order order = new Order
             {
                 TableId = dto.TableId,
@@ -44,6 +48,7 @@ namespace RestaurantAPI.Services
                 PaidAt = dto.PaidAt,
                 TotalPrice = dto.TotalPrice
             };
+
             return await _repository.AddAsync(order);
         }
         

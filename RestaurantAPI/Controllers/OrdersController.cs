@@ -44,10 +44,19 @@ namespace RestaurantAPI.Controllers
             return NoContent();
         }
         [HttpPost]
-        public async Task<ActionResult<Order>> Create(CreateOrderDto dto) 
+        public async Task<ActionResult<Order>> Create(CreateOrderDto dto)
         {
-            Order created = await _service.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            try
+            {
+                Order created = await _service.CreateAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            }
+            catch (ArgumentException ex)
+            {
+
+                return BadRequest(ex.Message);
+            }
+            
         }
     }
 }
